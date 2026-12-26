@@ -98,8 +98,10 @@ function renderMemberLetters(container, entries) {
   });
 }
 
-renderMemberLetters(teamMemberContainer, memberLetters.slice(0, 1));
-renderMemberLetters(memberContainer, memberLetters.slice(1));
+renderMemberLetters(teamMemberContainer, memberLetters);
+if (memberContainer) {
+  renderMemberLetters(memberContainer, []);
+}
 
 openButton.addEventListener("click", () => {
   pages.scrollTo({
