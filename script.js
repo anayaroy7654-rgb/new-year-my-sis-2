@@ -5,14 +5,73 @@ if ("scrollRestoration" in history) {
 const pages = document.getElementById("pages");
 const letters = document.getElementById("letters");
 const openButton = document.getElementById("openButton");
+const letterAudio = document.getElementById("letterAudio");
+const nextCategoryButton = document.getElementById("nextCategoryButton");
+const letterTrack = document.querySelector(".letters-grid");
+const letterCards = [...letterTrack.children];
+const letterAudioSources = [
+  "assets/moderator-theme.mp3",
+  "assets/team-members-theme.mp3",
+  "assets/readers-theme.mp3",
+];
+const letterGroupNames = ["Moderator Team", "Team Members", "All Members and Readers"];
 const stars = document.getElementById("stars");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let currentLetterIndex = 0;
+let autoAdvanceTimer;
+let lettersOpen = false;
+let currentAudioSource = "";
+
+function playLetterAudio(index) {
+  const nextSource = letterAudioSources[index];
+  if (currentAudioSource !== nextSource) {
+    letterAudio.pause();
+    letterAudio.src = nextSource;
+    letterAudio.load();
+    currentAudioSource = nextSource;
+  }
+  letterAudio.play().catch(() => {});
+}
+
+function showLetter(index) {
+  currentLetterIndex = Math.max(0, Math.min(index, letterCards.length - 1));
+  letterTrack.style.transform = `translateX(-${currentLetterIndex * 100 / letterCards.length}%)`;
+  nextCategoryButton.setAttribute(
+    "aria-label",
+    `Go to ${letterGroupNames[(currentLetterIndex + 1) % letterGroupNames.length]}`
+  );
+  const isLastLetter = currentLetterIndex === letterCards.length - 1;
+  nextCategoryButton.hidden = isLastLetter;
+  nextCategoryButton.style.display = isLastLetter ? "none" : "inline-flex";
+  letterCards.forEach((card, cardIndex) => {
+    card.setAttribute("aria-hidden", String(cardIndex !== currentLetterIndex));
+    if (cardIndex !== currentLetterIndex) card.scrollTop = 0;
+  });
+  if (lettersOpen) playLetterAudio(currentLetterIndex);
+}
+
+function scheduleAutoAdvance() {
+  window.clearTimeout(autoAdvanceTimer);
+  if (!pages.classList.contains("is-letters-open")) return;
+  if (currentLetterIndex === letterCards.length - 1) return;
+
+  autoAdvanceTimer = window.setTimeout(() => {
+    showLetter(currentLetterIndex + 1);
+    scheduleAutoAdvance();
+  }, 30000);
+}
 
 function resetToCover() {
-  const scrollBehavior = pages.style.scrollBehavior;
-  pages.style.scrollBehavior = "auto";
+  window.clearTimeout(autoAdvanceTimer);
+  lettersOpen = false;
+  letterAudio.pause();
+  letterAudio.removeAttribute("src");
+  letterAudio.load();
+  currentAudioSource = "";
+  pages.classList.remove("is-letters-open");
   pages.scrollTop = 0;
-  pages.style.scrollBehavior = scrollBehavior;
+  letters.scrollTop = 0;
+  showLetter(0);
 }
 
 resetToCover();
@@ -104,13 +163,21 @@ if (memberContainer) {
 }
 
 openButton.addEventListener("click", () => {
-  pages.scrollTo({
-    top: letters.offsetTop,
-    behavior: reduceMotion.matches ? "auto" : "smooth",
-  });
+  letters.scrollTop = 0;
+  pages.classList.add("is-letters-open");
+  lettersOpen = true;
+  showLetter(0);
+  scheduleAutoAdvance();
 });
 
-for (let index = 0; index < 90; index += 1) {
+nextCategoryButton.addEventListener("click", () => {
+  if (currentLetterIndex < letterCards.length - 1) {
+    showLetter(currentLetterIndex + 1);
+    scheduleAutoAdvance();
+  }
+});
+
+for (let index = 0; index < 45; index += 1) {
   const star = document.createElement("span");
   star.className = "star";
   star.style.left = `${Math.random() * 100}%`;
@@ -118,33 +185,4 @@ for (let index = 0; index < 90; index += 1) {
   star.style.animationDelay = `${Math.random() * 3}s`;
   star.style.animationDuration = `${2 + Math.random() * 3}s`;
   stars.appendChild(star);
-}
-
-if (!reduceMotion.matches) {
-  setInterval(() => {
-    const decoration = document.createElement("span");
-    decoration.className = "floating-decoration";
-    decoration.textContent = Math.random() > .5 ? "♡" : "✦";
-    decoration.style.left = `${Math.random() * 100}%`;
-    decoration.style.bottom = "-24px";
-    decoration.style.width = "auto";
-    decoration.style.height = "auto";
-    decoration.style.background = "transparent";
-    decoration.style.boxShadow = "none";
-    decoration.style.color = "#f6e3a1";
-    decoration.style.fontSize = `${12 + Math.random() * 14}px`;
-    decoration.style.animation = "decorationFloat 8s linear forwards";
-    stars.appendChild(decoration);
-    setTimeout(() => decoration.remove(), 8000);
-  }, 1200);
-
-  const decorationStyle = document.createElement("style");
-  decorationStyle.textContent = `
-    @keyframes decorationFloat {
-      0% { transform: translateY(0) rotate(0); opacity: 0; }
-      15% { opacity: .8; }
-      100% { transform: translateY(-100vh) rotate(180deg); opacity: 0; }
-    }
-  `;
-  document.head.appendChild(decorationStyle);
 }

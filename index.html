@@ -16,44 +16,18 @@
   <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
+  <audio id="letterAudio" loop preload="auto"></audio>
 
   <main class="pages" id="pages">
     <div class="page-track">
       <section class="page cover" id="cover" aria-labelledby="cover-title">
-        <p class="cover-brand">✨ NEELADRITA FAN PLATFORM ✨</p>
+        <p class="cover-brand">✨ NELADRITA FAN PLATFORM ✨</p>
         <div class="year" aria-label="2027">2027</div>
         <h1 id="cover-title">A Brand New Year,<br>A Beautiful New Beginning!</h1>
         <p class="tagline">New Dreams, Fresh Hopes, Endless Possibilities.</p>
-        <p class="cover-copy">May Every Step Lead to Happiness and Success. ❤️</p>
-        <div class="puppy-scene">
-          <svg class="puppy" viewBox="0 0 200 180" role="img" aria-label="A puppy holding a letter">
-            <ellipse class="puppy-shadow" cx="100" cy="162" rx="48" ry="8"/>
-            <path class="puppy-tail" d="M143 127 Q177 107 163 88" fill="none" stroke="#a86c49" stroke-width="11" stroke-linecap="round"/>
-            <ellipse cx="100" cy="129" rx="47" ry="34" fill="#d9aa7d"/>
-            <ellipse cx="100" cy="74" rx="51" ry="48" fill="#e9c69f"/>
-            <ellipse cx="52" cy="67" rx="17" ry="34" transform="rotate(-20 52 67)" fill="#9f6547"/>
-            <ellipse cx="148" cy="67" rx="17" ry="34" transform="rotate(20 148 67)" fill="#9f6547"/>
-            <ellipse cx="54" cy="69" rx="8" ry="22" transform="rotate(-20 54 69)" fill="#d78e8c"/>
-            <ellipse cx="146" cy="69" rx="8" ry="22" transform="rotate(20 146 69)" fill="#d78e8c"/>
-            <ellipse cx="80" cy="73" rx="4" ry="6" fill="#38251f"/>
-            <ellipse cx="120" cy="73" rx="4" ry="6" fill="#38251f"/>
-            <circle cx="81" cy="71" r="1.5" fill="#fff"/>
-            <circle cx="121" cy="71" r="1.5" fill="#fff"/>
-            <ellipse cx="100" cy="92" rx="8" ry="6" fill="#49302b"/>
-            <path d="M100 98 Q94 107 88 100 M100 98 Q106 107 112 100" fill="none" stroke="#75463b" stroke-width="2" stroke-linecap="round"/>
-            <g class="puppy-letter">
-              <rect x="76" y="120" width="48" height="34" rx="4" fill="#fff8e9" stroke="#d7b98d" stroke-width="1.5"/>
-              <path d="M78 123 L100 139 L122 123" fill="none" stroke="#d7b98d" stroke-width="1.5"/>
-              <path d="M96 144 Q100 139 104 144 Q100 150 96 144Z" fill="#d77b9e"/>
-            </g>
-            <circle cx="63" cy="100" r="5" fill="#e7a19b" opacity=".55"/>
-            <circle cx="137" cy="100" r="5" fill="#e7a19b" opacity=".55"/>
-          </svg>
-          <span class="cover-spark spark-one" aria-hidden="true">✦</span>
-          <span class="cover-spark spark-two" aria-hidden="true">♡</span>
-        </div>
-        <div class="divider" aria-hidden="true">✦ ✧ ✦</div>
-        <p class="cover-special">Here’s to 365 New Days, 365 New Chances! 🥂</p>
+        <p class="cover-copy">May Every Step Lead to Happiness and Success.</p>
+        <img class="community-illustration" src="assets/member-characters.svg" alt="Fourteen cute community characters in different colors" width="420" height="236">
+        <p class="cover-special">Here’s to 365 New Days and Fresh Chances!</p>
         <button class="open-btn" id="openButton" type="button">
           Open The Letter
         </button>
@@ -65,9 +39,12 @@
           <span class="ornament" aria-hidden="true">✦ ✦ ✦</span>
         </header>
 
-        <div class="letters-grid">
+        <div class="letters-carousel">
+          <div class="letters-grid">
           <article class="letter moderator-group">
             <h2>Moderator Team</h2>
+            <div class="moderator-layout">
+              <div class="moderator-copy">
             <p class="letter-salutation">প্রিয় Moderator গন ,</p>
             <div class="letter-body">
               <p>
@@ -95,6 +72,8 @@
                 সুস্থ থাকবেন।
               </p>
             </div>
+              </div>
+              <aside class="moderator-aside">
             <div class="recipient-list">
               <span>WITH APPRECIATION</span>
               <p>Labonno Kohinoor (Taj) আপু</p>
@@ -109,6 +88,8 @@
               <p>ইতি</p>
               <p>আপনাদের অনুজ</p>
               <strong>সুস্মিতা (Team Member)</strong>
+            </div>
+              </aside>
             </div>
           </article>
 
@@ -128,20 +109,16 @@
             <p class="letter-salutation">প্রিয় সকল Members ও Readers,</p>
             <div class="letter-body">
               <p>
-                যারা লেখা পড়েন, খোঁজখবর নেন কিংবা সময় বের করে
-                শুভেচ্ছা জানান—আপনাদের প্রত্যেকের প্রতি রইল
-                আন্তরিক কৃতজ্ঞতা। আপনাদের আগ্রহ ও ভালোবাসা
-                আমাদের আনন্দ দেয়।
+                আপনাদের প্রত্যেকের সঙ্গে আমাদের এই সুন্দর পথচলা, আন্তরিকতা ও ভালোবাসার বন্ধন সত্যিই আমাদের কাছে অনেক মূল্যবান।
+                কেউ নিয়মিত পাশে থাকেন, কেউ নীরবে খোঁজ রাখেন, আবার কেউ ছোট্ট একটি শুভেচ্ছা কিংবা ভালোবাসার বার্তায় আমাদের দিনটিকে বিশেষ করে তোলেন।
+                আপনাদের এই আন্তরিক উপস্থিতি আমাদের পথচলাকে আরও আনন্দময় ও অর্থবহ করে তোলে।
               </p>
               <p>
-                প্রতিটি পাঠ, প্রতিক্রিয়া আর ছোট্ট একটি কথাও
-                আমাদের কাছে মূল্যবান। আপনাদের সঙ্গে ভাগ করে
-                নেওয়া সুন্দর মুহূর্তগুলোই স্মরণীয় হয়ে থাকে।
+                এভাবেই আপনাদের ভালোবাসা, সহযোগিতা ও পাশে থাকাকে সঙ্গে নিয়ে আমাদের এই সুন্দর সম্পর্ক অটুট থাকুক।
+                আর যাঁরা সময় বের করে আমাদের লেখা ও গল্পের সঙ্গে যুক্ত থাকেন, তাঁদের প্রতিও রইল বিশেষ কৃতজ্ঞতা।
               </p>
               <p>
-                সবার জীবনে সুখ, সুস্থতা ও সাফল্য আসুক।
-                আপনাদের স্বপ্নগুলো পূরণ হোক, আর প্রতিটি দিন
-                কাটুক আনন্দে।
+                <strong>আপনাদের প্রত্যেকের প্রতি রইল আন্তরিক ভালোবাসা ও কৃতজ্ঞতা।</strong>
               </p>
             </div>
             <div class="recipient-list">
@@ -168,7 +145,9 @@
               </p>
             </div>
           </article>
+          </div>
         </div>
+        <button class="category-next" id="nextCategoryButton" type="button" aria-label="Go to the next letter group">→</button>
       </section>
     </div>
   </main>
