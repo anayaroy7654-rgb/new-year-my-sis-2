@@ -6,6 +6,7 @@ const pages = document.getElementById("pages");
 const letters = document.getElementById("letters");
 const openButton = document.getElementById("openButton");
 const letterAudio = document.getElementById("letterAudio");
+const coverAudio = document.getElementById("coverAudio");
 const nextCategoryButton = document.getElementById("nextCategoryButton");
 const letterTrack = document.querySelector(".letters-grid");
 const letterCards = [...letterTrack.children];
@@ -70,6 +71,9 @@ function resetToCover() {
   window.clearTimeout(autoAdvanceTimer);
   lettersOpen = false;
   letterAudio.pause();
+  coverAudio.pause();
+  coverAudio.currentTime = 0;
+  coverAudio.play().catch(() => {});
   letterAudio.removeAttribute("src");
   letterAudio.load();
   currentAudioSource = "";
@@ -168,6 +172,8 @@ if (memberContainer) {
 }
 
 openButton.addEventListener("click", () => {
+  coverAudio.pause();
+  coverAudio.currentTime = 0;
   letters.scrollTop = 0;
   pages.classList.add("is-letters-open");
   lettersOpen = true;
