@@ -73,7 +73,6 @@ function resetToCover() {
   letterAudio.pause();
   coverAudio.pause();
   coverAudio.currentTime = 0;
-  coverAudio.play().catch(() => {});
   letterAudio.removeAttribute("src");
   letterAudio.load();
   currentAudioSource = "";
@@ -171,7 +170,15 @@ if (memberContainer) {
   renderMemberLetters(memberContainer, []);
 }
 
-openButton.addEventListener("click", () => {
+openButton.addEventListener("click", async () => {
+  openButton.disabled = true;
+  coverAudio.currentTime = 0;
+  try {
+    await coverAudio.play();
+    await new Promise((resolve) => window.setTimeout(resolve, 4800));
+  } catch {
+    // Continue to the letters if the browser cannot play the cover audio.
+  }
   coverAudio.pause();
   coverAudio.currentTime = 0;
   letters.scrollTop = 0;
@@ -179,6 +186,7 @@ openButton.addEventListener("click", () => {
   lettersOpen = true;
   showLetter(0);
   scheduleAutoAdvance();
+  openButton.disabled = false;
 });
 
 nextCategoryButton.addEventListener("click", () => {
