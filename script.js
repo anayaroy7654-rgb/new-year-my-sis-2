@@ -17,6 +17,7 @@ const letterAudioSources = [
 const letterGroupNames = ["Moderator Team", "Team Members", "All Members and Readers"];
 const stars = document.getElementById("stars");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const letterScreenDuration = 30000;
 let currentLetterIndex = 0;
 let autoAdvanceTimer;
 let lettersOpen = false;
@@ -53,12 +54,16 @@ function showLetter(index) {
 function scheduleAutoAdvance() {
   window.clearTimeout(autoAdvanceTimer);
   if (!pages.classList.contains("is-letters-open")) return;
-  if (currentLetterIndex === letterCards.length - 1) return;
 
   autoAdvanceTimer = window.setTimeout(() => {
-    showLetter(currentLetterIndex + 1);
-    scheduleAutoAdvance();
-  }, 30000);
+    if (currentLetterIndex < letterCards.length - 1) {
+      showLetter(currentLetterIndex + 1);
+      scheduleAutoAdvance();
+      return;
+    }
+
+    resetToCover();
+  }, letterScreenDuration);
 }
 
 function resetToCover() {
