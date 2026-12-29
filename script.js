@@ -88,7 +88,7 @@ window.addEventListener("pageshow", resetToCover);
 
 const memberLetters = [
   {
-    greeting: "প্রিয় Mrinalini Mujundar (Nishit),",
+    greeting: "প্রিয় Mrinalini Mujundar ,",
     role: "Team Member",
     paragraphs: [
       "তোমার আন্তরিকতা, অংশগ্রহণ এবং সবার সঙ্গে সহযোগিতার মনোভাব সত্যিই প্রশংসনীয়। তোমার উপস্থিতি আমাদের পথচলাকে আনন্দময় করে তোলে।",
@@ -98,7 +98,7 @@ const memberLetters = [
     ]
   },
   {
-    greeting: "প্রিয় GH Bonna (Torongo),",
+    greeting: "প্রিয় GH Bonna ,",
     role: "Team Member",
     paragraphs: [
       "তোমার সহজ-সরল উপস্থিতি ও আন্তরিক অংশগ্রহণ আমাদের আলাপগুলোকে আরও প্রাণবন্ত করে তোলে। তোমার নিজস্ব পরিচয় ও সুন্দর মনোভাব সত্যিই প্রশংসার যোগ্য।",
