@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" role="img" aria-label="Fourteen cute community characters in different colors">
+  <defs>
+    <g id="bear" stroke="#6c5146" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="29" cy="72" rx="18" ry="4" fill="#6c5146" opacity=".10" stroke="none"/>
+      <circle cx="12" cy="14" r="10" fill="currentColor"/>
+      <circle cx="46" cy="14" r="10" fill="currentColor"/>
+      <circle cx="12" cy="14" r="4" fill="#fff8ef" opacity=".72" stroke="none"/>
+      <circle cx="46" cy="14" r="4" fill="#fff8ef" opacity=".72" stroke="none"/>
+      <ellipse cx="29" cy="57" rx="21" ry="17" fill="currentColor"/>
+      <circle cx="29" cy="30" r="22" fill="currentColor"/>
+      <ellipse cx="29" cy="38" rx="9" ry="7" fill="#fff5e9" stroke="none"/>
+      <circle cx="21" cy="30" r="2.4" fill="#4b342e" stroke="none"/>
+      <circle cx="37" cy="30" r="2.4" fill="#4b342e" stroke="none"/>
+      <circle cx="29" cy="36" r="2.3" fill="#67443a" stroke="none"/>
+      <path d="M26 40 Q29 43 32 40" fill="none" stroke-width="1.4"/>
+      <circle cx="15" cy="38" r="3.1" fill="#e99591" opacity=".55" stroke="none"/>
+      <circle cx="43" cy="38" r="3.1" fill="#e99591" opacity=".55" stroke="none"/>
+      <path d="M10 56 Q8 62 12 64 M48 56 Q50 62 46 64" fill="none" stroke-width="2.6"/>
+    </g>
+  </defs>
+
+  <g transform="translate(10 3)" style="color:#b9825e"><use href="#bear"/></g>
+  <g transform="translate(88 3)" style="color:#f7eee4"><use href="#bear"/></g>
+  <g transform="translate(166 3)" style="color:#d99584"><use href="#bear"/></g>
+  <g transform="translate(244 3)" style="color:#c5a5d8"><use href="#bear"/></g>
+  <g transform="translate(322 3)" style="color:#a8c8b6"><use href="#bear"/></g>
+
+  <g transform="translate(49 79)" style="color:#e2c46f"><use href="#bear"/></g>
+  <g transform="translate(127 79)" style="color:#91b5d0"><use href="#bear"/></g>
+  <g transform="translate(205 79)" style="color:#aa765e"><use href="#bear"/></g>
+  <g transform="translate(283 79)" style="color:#e6a7b0"><use href="#bear"/></g>
+
+  <g transform="translate(10 155)" style="color:#b4ca86"><use href="#bear"/></g>
+  <g transform="translate(88 155)" style="color:#f4d4a4"><use href="#bear"/></g>
+  <g transform="translate(166 155)" style="color:#a992c9"><use href="#bear"/></g>
+  <g transform="translate(244 155)" style="color:#91c3c4"><use href="#bear"/></g>
+  <g transform="translate(322 155)" style="color:#ce8e66"><use href="#bear"/></g>
+</svg>

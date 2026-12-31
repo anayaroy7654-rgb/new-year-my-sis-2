@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062219">
+  <meta name="description" content="A New Year celebration with personal letters for the people we appreciate.">
+  <title>New Year 2027 | Special Letters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <audio id="letterAudio" loop preload="auto"></audio>
+  <audio id="coverAudio" src="assets/cover-theme.mp3" autoplay loop preload="auto"></audio>
+
+  <main class="pages" id="pages">
+    <div class="page-track">
+      <section class="page cover" id="cover" aria-labelledby="cover-title">
+        <p class="cover-brand">✨ NELADRITA FAN PLATFORM ✨</p>
+        <div class="year" aria-label="2027">2027</div>
+        <h1 id="cover-title">A Brand New Year,<br>A Beautiful New Beginning!</h1>
+        <p class="tagline">New Dreams, Fresh Hopes, Endless Possibilities.</p>
+        <p class="cover-copy">May Every Step Lead to Happiness and Success.</p>
+        <img class="community-illustration" src="assets/member-characters.svg" alt="Fourteen cute community characters in different colors" width="420" height="236">
+        <p class="cover-special">Here’s to 365 New Days and Fresh Chances!</p>
+        <button class="open-btn" id="openButton" type="button">
+          Open The Letter
+        </button>
+      </section>
+
+        <section class="page letters-page" id="letters" aria-label="Writer, Owner, Moderator, Team Member, and Member letters">
+        <header class="page-heading">
+          <h2>Letters for Everyone</h2>
+          <span class="ornament" aria-hidden="true">✦ ✦ ✦</span>
+        </header>
+
+        <div class="letters-carousel">
+          <div class="letters-grid">
+          <article class="letter moderator-group">
+            <h2>Moderator Team</h2>
+            <div class="moderator-layout">
+              <div class="moderator-copy">
+            <p class="letter-salutation">প্রিয় Moderator গন ,</p>
+            <div class="letter-body">
+              <p>
+                এই বিশেষ উপলক্ষে আপনাদের প্রত্যেকের প্রতি
+                রইল আন্তরিক শ্রদ্ধা, ভালোবাসা ও কৃতজ্ঞতা।
+                আপনাদের দায়িত্ববোধ, সময়, পরিশ্রম এবং
+                আন্তরিকতা সত্যিই প্রশংসার যোগ্য।
+              </p>
+              <p>
+                গত দিনের ব্যস্ততা, আনন্দ, অভিজ্ঞতা এবং
+                নানা স্মৃতির মধ্য দিয়ে আমরা একসঙ্গে
+                অনেকটা পথ পেরিয়ে এসেছি। আপনাদের
+                সহযোগিতা ও আন্তরিকতা এই যাত্রাকে
+                আরও অর্থবহ করে তুলেছে।
+              </p>
+              <p>
+                আমাদের একসঙ্গে পথচলা আরও সুন্দর হোক।
+                পারস্পরিক সম্মান, সহযোগিতা ও ভালোবাসার
+                বন্ধন অটুট থাকুক। সামনের দিনের প্রতিটি
+                ভালো উদ্যোগ সফল হোক।
+              </p>
+              <p>
+                সবশেষে, আপনাদের সকলের জন্য রইল
+                আন্তরিক শুভকামনা। ভালো থাকবেন,
+                সুস্থ থাকবেন।
+              </p>
+            </div>
+              </div>
+              <aside class="moderator-aside">
+            <div class="recipient-list">
+              <span>WITH APPRECIATION</span>
+              <p>Labonno Kohinoor  আপু</p>
+              <p>S Iffat  আপু</p>
+              <p>Jannat Rahman আপু</p>
+              <p>Nusrat Jahan  আপু</p>
+              <p>Arisha Rahman আপু</p>
+              <p>Tanisa Akter আপু</p>
+              <p>Mst Mahiya Islam আপু</p>
+            </div>
+            <div class="signature">
+              <p>ইতি</p>
+              <p>আপনাদের অনুজ</p>
+              <strong>সুস্মিতা (Team Member)</strong>
+            </div>
+              </aside>
+            </div>
+          </article>
+
+          <article class="letter team-member-group">
+            <h2>Team Members</h2>
+            <div class="member-list" id="teamMemberLetter"></div>
+            <div class="signature group-signature">
+              <p>ইতি</p>
+              <p>আপনাদের অনুজ</p>
+              <strong>সুস্মিতা (Team Member)</strong>
+            </div>
+          </article>
+
+          <article class="letter members-group">
+            <h2>All Members &amp; Readers</h2>
+
+            <p class="letter-salutation">প্রিয় সকল Members ও Readers,</p>
+            <div class="letter-body">
+              <p>
+                আপনাদের প্রত্যেকের সঙ্গে আমাদের এই সুন্দর পথচলা, আন্তরিকতা ও ভালোবাসার বন্ধন সত্যিই আমাদের কাছে অনেক মূল্যবান।
+                কেউ নিয়মিত পাশে থাকেন, কেউ নীরবে খোঁজ রাখেন, আবার কেউ ছোট্ট একটি শুভেচ্ছা কিংবা ভালোবাসার বার্তায় আমাদের দিনটিকে বিশেষ করে তোলেন।
+                আপনাদের এই আন্তরিক উপস্থিতি আমাদের পথচলাকে আরও আনন্দময় ও অর্থবহ করে তোলে।
+              </p>
+              <p>
+                এভাবেই আপনাদের ভালোবাসা, সহযোগিতা ও পাশে থাকাকে সঙ্গে নিয়ে আমাদের এই সুন্দর সম্পর্ক অটুট থাকুক।
+                আর যাঁরা সময় বের করে Neladrita Nel আপুর লেখা ও গল্পের সঙ্গে যুক্ত থাকেন, তাঁদের প্রতিও রইল বিশেষ কৃতজ্ঞতা।
+              </p>
+              <p>
+                <strong>আপনাদের প্রত্যেকের প্রতি রইল আন্তরিক ভালোবাসা ও কৃতজ্ঞতা।</strong>
+              </p>
+            </div>
+            <div class="recipient-list">
+              <h3 class="recipient-heading">WRITER &amp; OWNER</h3>
+              <p>Writer &amp; Owner — Neladrita Nel </p>
+              <h3 class="recipient-heading">MODERATOR TEAM</h3>
+              <p>Labonno Kohinoor </p>
+              <p>S Iffat</p>
+              <p>Jannat Rahman</p>
+              <p>Nusrat Jahan </p>
+              <p>Arisha Rahman </p>
+              <p>Tanisa Akter </p>
+              <p>Mst Mahiya Islam </p>
+
+              <h3 class="recipient-heading">TEAM MEMBER</h3>
+              <p>Mrinalini Mujundar</p>
+              <p>GH Bonna</p>
+              <p>Amir Hamja</p>
+              <p>Mehenaj Islam</p>
+              <p>SP Puja</p>
+              <p>Susmita rani
+              </p>
+            </div>
+          </article>
+          </div>
+        </div>
+        <button class="category-next" id="nextCategoryButton" type="button" aria-label="Go to the next letter group">→</button>
+      </section>
+    </div>
+  </main>
+
+<style>
+html,body{width:1366px!important;height:1800px!important;overflow:hidden!important}
+.pages{height:1800px!important;overflow:hidden!important}
+.page-track{height:1800px!important}
+.page{height:1800px!important;overflow:visible!important}
+.letters-page{height:1800px!important;min-height:1800px!important;overflow:visible!important}
+.letters-carousel{height:auto!important;min-height:0!important;flex:none!important;overflow:visible!important}
+.letters-grid{height:auto!important;flex:none!important;align-items:flex-start!important}
+.letter{height:auto!important;min-height:0!important;overflow:visible!important}
+.letter:not(.team-member-group){display:none!important}
+.category-next{display:none!important}
+*{animation:none!important;transition:none!important}
+</style>
+<script>
+setTimeout(()=>{
+  document.getElementById('pages').classList.add('is-letters-open');
+  const track=document.querySelector('.letters-grid');
+  track.style.transition='none';
+  track.style.transform='translateX(-33.333333%)';
+},1200);
+</script>
+</body>
+</html>
