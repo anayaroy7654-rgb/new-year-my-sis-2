@@ -475,6 +475,14 @@ button {
   gap: 16px;
 }
 
+.team-member-group {
+  padding-bottom: 100px;
+}
+
+.team-member-group .member-list {
+  row-gap: 140px;
+}
+
 .member-letter {
   display: flex;
   flex-direction: column;

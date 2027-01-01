@@ -19,10 +19,58 @@ const letterGroupNames = ["Moderator Team", "Team Members", "All Members and Rea
 const stars = document.getElementById("stars");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const letterScreenDuration = 30000;
+const teamMemberScreenDuration = 120000;
+const teamMemberPause = 24000;
+const teamMemberScrollInset = 64;
 let currentLetterIndex = 0;
 let autoAdvanceTimer;
+let teamMemberScrollTimer;
 let lettersOpen = false;
 let currentAudioSource = "";
+
+function stopTeamMemberScroll() {
+  window.clearTimeout(teamMemberScrollTimer);
+}
+
+function startTeamMemberScroll() {
+  stopTeamMemberScroll();
+  if (reduceMotion.matches) return;
+
+  const teamMemberGroup = document.querySelector(".team-member-group");
+  const memberCards = [...teamMemberContainer.querySelectorAll(".member-letter")];
+  const groupPaddingTop = Number.parseFloat(getComputedStyle(teamMemberGroup).paddingTop);
+  const nextRowCards = [memberCards[2], memberCards[4]].filter(Boolean);
+  let rowIndex = 0;
+
+  function showNextMemberRow() {
+    if (!lettersOpen || currentLetterIndex !== 1) return;
+
+    if (rowIndex < nextRowCards.length) {
+      const card = nextRowCards[rowIndex];
+      const groupTop = teamMemberGroup.getBoundingClientRect().top;
+      const cardTop = card.getBoundingClientRect().top;
+      const targetTop =
+        teamMemberGroup.scrollTop +
+        cardTop -
+        groupTop -
+        teamMemberGroup.clientTop -
+        groupPaddingTop -
+        teamMemberScrollInset;
+
+      teamMemberGroup.scrollTo({ top: targetTop, behavior: "smooth" });
+      rowIndex += 1;
+      teamMemberScrollTimer = window.setTimeout(showNextMemberRow, teamMemberPause);
+      return;
+    }
+
+    teamMemberGroup.scrollTo({
+      top: teamMemberGroup.scrollHeight,
+      behavior: "smooth",
+    });
+  }
+
+  teamMemberScrollTimer = window.setTimeout(showNextMemberRow, teamMemberPause);
+}
 
 function playLetterAudio(index) {
   const nextSource = letterAudioSources[index];
@@ -36,6 +84,7 @@ function playLetterAudio(index) {
 }
 
 function showLetter(index) {
+  stopTeamMemberScroll();
   currentLetterIndex = Math.max(0, Math.min(index, letterCards.length - 1));
   letterTrack.style.transform = `translateX(-${currentLetterIndex * 100 / letterCards.length}%)`;
   nextCategoryButton.setAttribute(
@@ -49,13 +98,18 @@ function showLetter(index) {
     card.setAttribute("aria-hidden", String(cardIndex !== currentLetterIndex));
     if (cardIndex !== currentLetterIndex) card.scrollTop = 0;
   });
-  if (lettersOpen) playLetterAudio(currentLetterIndex);
+  if (lettersOpen) {
+    playLetterAudio(currentLetterIndex);
+    if (currentLetterIndex === 1) startTeamMemberScroll();
+  }
 }
 
 function scheduleAutoAdvance() {
   window.clearTimeout(autoAdvanceTimer);
   if (!pages.classList.contains("is-letters-open")) return;
 
+  const screenDuration =
+    currentLetterIndex === 1 ? teamMemberScreenDuration : letterScreenDuration;
   autoAdvanceTimer = window.setTimeout(() => {
     if (currentLetterIndex < letterCards.length - 1) {
       showLetter(currentLetterIndex + 1);
@@ -64,7 +118,7 @@ function scheduleAutoAdvance() {
     }
 
     resetToCover();
-  }, letterScreenDuration);
+  }, screenDuration);
 }
 
 function resetToCover() {
